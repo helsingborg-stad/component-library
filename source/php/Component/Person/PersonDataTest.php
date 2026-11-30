@@ -20,7 +20,7 @@ class PersonDataTest extends TestCase
         static::assertInstanceOf(ComponentConfig::class, $config);
         static::assertSame('person', $config->slug);
         static::assertSame(PersonData::class, $config->data);
-        static::assertFalse($defaults['familyName']);
-        static::assertSame('string|boolean', $types['familyName']);
+        static::assertNull($defaults['familyName']);
+        static::assertSame('string|NULL', $types['familyName']);
     }
 }
