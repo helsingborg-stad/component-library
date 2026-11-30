@@ -17,8 +17,12 @@ class SignatureDataTest extends TestCase
         static::assertInstanceOf(ComponentConfig::class, $config);
         static::assertSame('signature', $config->slug);
         static::assertSame(SignatureData::class, $config->data);
-        static::assertTrue(
-            (new ComponentDataReflector())->getDefaultArguments(SignatureData::class)['placeholderAvatar'],
+        $reflector = new ComponentDataReflector();
+        static::assertTrue($reflector->getDefaultArguments(SignatureData::class)['placeholderAvatar']);
+        static::assertNull($reflector->getDefaultArguments(SignatureData::class)['avatar']);
+        static::assertSame(
+            'ComponentLibrary\\Integrations\\Image\\ImageInterface|string|NULL',
+            $reflector->getArgumentTypes(SignatureData::class)['avatar'],
         );
     }
 }

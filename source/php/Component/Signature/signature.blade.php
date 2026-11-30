@@ -3,7 +3,7 @@
     @if($author||$published||$updated)
         @if ($avatar || $placeholderAvatar)
             @avatar([
-                'image' => ($avatar) ? $avatar : false,
+                'image' => $avatar ?: null,
                 'name' => $author,
                 'size' => $avatar_size,
                 "classList" => [

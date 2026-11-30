@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace ComponentLibrary\Component\Person;
 
+use ComponentLibrary\Integrations\Image\ImageInterface;
+
 /**
  * Typed input contract for the Person component.
  */
@@ -18,7 +20,7 @@ final class PersonData
         public ?string $address = null,
         public ?string $visitingAddress = null,
         public ?string $description = null,
-        public ?string $image = null,
+        public string|ImageInterface|null $image = null,
         public ?string $administrationUnit = null,
         public array $socialMedia = [],
         public array $customSections = [],

@@ -22,5 +22,7 @@ class PersonDataTest extends TestCase
         static::assertSame(PersonData::class, $config->data);
         static::assertNull($defaults['familyName']);
         static::assertSame('string|NULL', $types['familyName']);
+        static::assertNull($defaults['image']);
+        static::assertSame('ComponentLibrary\\Integrations\\Image\\ImageInterface|string|NULL', $types['image']);
     }
 }
