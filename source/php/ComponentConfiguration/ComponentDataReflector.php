@@ -21,12 +21,54 @@ class ComponentDataReflector
     private array $importCache = [];
 
     /**
+     * Per-request cache of reflected property definitions keyed by data class.
+     *
+     * The definitions are derived solely from the constructor signature and
+     * docblock of the class, which cannot change during a request.
+     *
+     * @var array<string, array<string, array<string, mixed>>>
+     */
+    private static array $definitionCache = [];
+
+    /**
      * Returns the reflected contract keyed by constructor parameter name.
      *
      * @param string $dataClass The typed data object class name.
      * @return array<string, array<string, mixed>>
      */
     public function getPropertyDefinitions(string $dataClass): array
+    {
+        $cachedDefinitions = self::$definitionCache[$dataClass] ?? null;
+        if ($cachedDefinitions !== null) {
+            return $cachedDefinitions;
+        }
+
+        $definitions = $this->reflectPropertyDefinitions($dataClass);
+
+        if (!$this->hasMutableDefault($definitions)) {
+            self::$definitionCache[$dataClass] = $definitions;
+        }
+
+        return $definitions;
+    }
+
+    /**
+     * Clears the per-class property definition cache.
+     *
+     * @return void
+     */
+    public static function clearCache(): void
+    {
+        self::$definitionCache = [];
+    }
+
+    /**
+     * Reflects the property definitions for a data class without caching.
+     *
+     * @param string $dataClass The typed data object class name.
+     * @return array<string, array<string, mixed>>
+     */
+    private function reflectPropertyDefinitions(string $dataClass): array
     {
         $reflectionClass = new ReflectionClass($dataClass);
         $constructor = $reflectionClass->getConstructor();
@@ -35,8 +77,8 @@ class ComponentDataReflector
             return [];
         }
 
-        $collectionTypes = $this->getCollectionTypes($constructor);
         $collectionClasses = $this->getCollectionClasses($constructor);
+        $collectionTypes = $this->getCollectionTypes($collectionClasses);
         $definitions = [];
 
         foreach ($constructor->getParameters() as $parameter) {
@@ -98,17 +140,61 @@ class ComponentDataReflector
     }
 
     /**
-     * Returns collection element types declared in the constructor docblock.
+     * Returns collection element short type names for resolved collection classes.
      *
-     * @param ReflectionMethod $constructor The reflected constructor.
+     * @param array<string, string> $collectionClasses The resolved collection classes.
      * @return array<string, string>
      */
-    private function getCollectionTypes(ReflectionMethod $constructor): array
+    private function getCollectionTypes(array $collectionClasses): array
     {
         return array_map(
             fn(string $value): string => $this->getShortClassName($value),
-            $this->getCollectionClasses($constructor),
+            $collectionClasses,
         );
+    }
+
+    /**
+     * Determines whether any default value is a mutable object.
+     *
+     * Such defaults are produced fresh by reflection on every call, so caching
+     * them would share one instance between callers. Enum cases are singletons
+     * and therefore safe to cache.
+     *
+     * @param array<string, array<string, mixed>> $definitions The reflected definitions.
+     * @return bool
+     */
+    private function hasMutableDefault(array $definitions): bool
+    {
+        foreach ($definitions as $definition) {
+            if ($this->containsMutableObject($definition['default'])) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * Determines whether a value is, or contains, a non-enum object.
+     *
+     * @param mixed $value The value to inspect.
+     * @return bool
+     */
+    private function containsMutableObject($value): bool
+    {
+        if (is_object($value)) {
+            return !(interface_exists('UnitEnum', false) && is_a($value, 'UnitEnum'));
+        }
+
+        if (is_array($value)) {
+            foreach ($value as $item) {
+                if ($this->containsMutableObject($item)) {
+                    return true;
+                }
+            }
+        }
+
+        return false;
     }
 
     /**
