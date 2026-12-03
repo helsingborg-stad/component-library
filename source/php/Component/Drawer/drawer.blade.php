@@ -12,12 +12,17 @@
     'animation' => 'slide-in-right',
 ])
     @inheritboundary
-    <nav class="{!! $class !!}" {!! $attribute !!}>
+    @element([
+        'componentElement' => 'nav',
+        'classList' => $classList,
+        'attributeList' => $attributeList,
+        'id' => $id . '-nav'
+    ])
         @include('Drawer.partials.header')
         @include('Drawer.partials.body')
         @if ($afterMenuSlotHasData)
             {!! $afterMenu !!}
         @endif
-    </nav>
+    @endelement
     @endinheritboundary
 @endpopover
