@@ -18,6 +18,8 @@
     @endelement
 @endelement
 
+@include('Chat.partials.chat-footer-area')
+
 @if($belowChatAreaSlotHasContent)
     {!! $belowChatArea !!}
 @endif
