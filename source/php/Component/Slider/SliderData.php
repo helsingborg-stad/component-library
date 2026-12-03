@@ -8,7 +8,7 @@ final class SliderData
 {
     public function __construct(
         public bool|int|null $autoSlide = true,
-        public bool $peekSlides = false,
+        public bool|string $peekSlides = false,
         public bool $navigationHover = true,
         public string $ratio = '16:9',
         public bool $repeatSlide = true,
@@ -24,5 +24,6 @@ final class SliderData
         public int $slidesPerPage = 1,
         public bool $slideByPage = false,
         public bool $compactNavigation = true,
+        public bool $showNavigation = true,
     ) {}
 }

@@ -44,6 +44,9 @@ class Slider extends \ComponentLibrary\Component\BaseController
 
         if ($peekSlides) {
             $this->data['classList'][] = 'c-slider__peek';
+            if ($peekSlides === 'always') {
+                $this->data['classList'][] = 'c-slider__peek--always';
+            }
         }
 
         if ($arrowButtons && (is_array($arrowButtons) || is_object($arrowButtons))) {

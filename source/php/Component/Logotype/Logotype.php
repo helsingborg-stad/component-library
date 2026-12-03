@@ -23,9 +23,8 @@ class Logotype extends \ComponentLibrary\Component\BaseController
             $this->data['alt'] = $this->data['caption'];
         }
 
-        // Add maskable class and attribute only when src is SVG and maskable is true
-        $isMaskable = (bool) ($maskable ?? false);
-        if ($isMaskable && $src && $this->isSvgSource($src)) {
+        // Prepare image logotypes for the design center's masking control.
+        if (is_string($src) && $src !== '') {
             if (!isset($this->data['attributeList']) || !is_array($this->data['attributeList'])) {
                 $this->data['attributeList'] = [];
             }
@@ -35,8 +34,13 @@ class Logotype extends \ComponentLibrary\Component\BaseController
 
             $existingStyle = (string) ($this->data['attributeList']['style'] ?? '');
             if (strpos($existingStyle, '--c-logotype--mask-image') === false) {
-                $maskImageStyle = '--c-logotype--mask-image: url("' . $src . '");';
+                $escapedSrc = str_replace(['\\', '"', "\n", "\r", "\f"], ['\\\\', '\\"', '\\a ', '\\d ', '\\c '], $src);
+                $maskImageStyle = '--c-logotype--mask-image: url("' . $escapedSrc . '");';
                 $this->data['attributeList']['style'] = trim($existingStyle . ' ' . $maskImageStyle);
+            }
+
+            if (empty($maskable)) {
+                $this->data['attributeList']['style'] = trim(($this->data['attributeList']['style'] ?? $existingStyle) . ' --c-logotype--mask-default: 0;');
             }
 
             $this->data['classList'][] = $this->getBaseClass() . '--is-maskable';
@@ -46,24 +50,4 @@ class Logotype extends \ComponentLibrary\Component\BaseController
         $this->applyAspectRatioStyle($aspectRatio ?? null);
     }
 
-    /**
-     * Determines whether a source path points to an SVG file.
-     *
-     * @param mixed $src
-     *
-     * @return bool
-     */
-    private function isSvgSource($src): bool
-    {
-        if (!is_string($src) || $src === '') {
-            return false;
-        }
-
-        $path = parse_url($src, PHP_URL_PATH);
-        if (!is_string($path) || $path === '') {
-            $path = $src;
-        }
-
-        return strtolower((string) pathinfo($path, PATHINFO_EXTENSION)) === 'svg';
-    }
 }

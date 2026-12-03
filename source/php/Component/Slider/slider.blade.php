@@ -10,7 +10,7 @@
                     {{ $title }}
                 @endtypography
             @endif
-            @includeWhen(!$customButtons, 'Slider.components.navigationButtons')
+            @includeWhen($showNavigation && !$customButtons, 'Slider.components.navigationButtons')
             @if($preamble)
                 @typography([
                     'element' => 'p',
@@ -22,7 +22,7 @@
             @endif
         </div>
     @else
-        @includeWhen(!$customButtons, 'Slider.components.navigationButtons')
+        @includeWhen($showNavigation && !$customButtons, 'Slider.components.navigationButtons')
     @endif
 
     <div class="{{ $baseClass }}__container" id="{{ $id }}__track" data-js-slider-track tabindex="0" role="region" aria-roledescription="carousel">
