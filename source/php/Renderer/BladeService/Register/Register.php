@@ -21,6 +21,13 @@ class Register
         'glob' => [],
     ];
 
+    /**
+     * Allowed data classes per root data class, keyed by class name.
+     *
+     * @var array<string, array<int, string>>
+     */
+    private static array $allowedDataClassesCache = [];
+
     public $data;
     public $cachePath = '';
     public $viewPaths = [];
@@ -184,25 +191,19 @@ class Register
                         $this->cleanViewName($component->slug),
                     );
 
+                    $allowedDataClasses = $this->getAllowedDataClasses($dataClass);
                     $viewData = $this->normalizeComponentInput(
                         $this->accessProtected($view, 'data'),
-                        $this->getAllowedDataClasses($dataClass),
-                    );
-                    $this->handleTypingsErrors(
-                        $viewData,
-                        $component->argsTypes,
-                        $component->slug,
-                        $dataClass,
+                        $allowedDataClasses,
                     );
 
-                    // Get controller data
-                    $controllerArgs = (array) $this->getControllerArgs(
-                        array_merge((array) $component->args, (array) $viewData),
+                    $view->with($this->getComposedControllerArgs(
+                        $component,
+                        $viewData,
+                        $allowedDataClasses,
                         $controllerName,
                         $dataClass,
-                    );
-
-                    $view->with($controllerArgs);
+                    ));
                 },
             );
         } catch (\Throwable $e) {
@@ -216,6 +217,47 @@ class Register
             // Re-throw to allow proper error handling
             throw $e;
         }
+    }
+
+    /**
+     * Validates normalized view data and resolves the controller data for a view composer.
+     *
+     * @param object $component The registered component.
+     * @param mixed $viewData The view data, normalized against $allowedDataClasses.
+     * @param array<int, string> $allowedDataClasses The allowed data classes for the component.
+     * @param string $controllerName The controller name.
+     * @param string|null $dataClass The typed data class.
+     * @return array
+     */
+    private function getComposedControllerArgs(
+        object $component,
+        $viewData,
+        array $allowedDataClasses,
+        string $controllerName,
+        ?string $dataClass,
+    ): array {
+        if (!is_array($viewData)) {
+            $this->handleTypingsErrors($viewData, $component->argsTypes, $component->slug, $dataClass);
+
+            return (array) $this->getControllerArgs(
+                array_merge((array) $component->args, (array) $viewData),
+                $controllerName,
+                $dataClass,
+            );
+        }
+
+        // The view data is already normalized against the same allow-list, and
+        // normalization is idempotent, so it is not normalized again here.
+        $this->reportTypingsErrors($viewData, $component->argsTypes, $component->slug);
+
+        return $this->buildControllerArgs(
+            array_merge(
+                (array) $this->normalizeComponentInput((array) $component->args, $allowedDataClasses),
+                $viewData,
+            ),
+            $controllerName,
+            $dataClass,
+        );
     }
 
     /**
@@ -234,6 +276,19 @@ class Register
             $this->getAllowedDataClasses($dataClass),
         );
 
+        $this->reportTypingsErrors($viewData, $argsTypes, $componentSlug);
+    }
+
+    /**
+     * Reports typing errors for already normalized view data.
+     *
+     * @param mixed $viewData The normalized view data.
+     * @param array|object|false $argsTypes The expected argument types for each key in the view data.
+     * @param string $componentSlug The slug of the component being checked.
+     * @return void
+     */
+    private function reportTypingsErrors($viewData, $argsTypes, $componentSlug): void
+    {
         if ($this->shouldHideTypingsErrors()) {
             return;
         }
@@ -332,6 +387,19 @@ class Register
             $this->getAllowedDataClasses($dataClass),
         );
 
+        return $this->buildControllerArgs($data, $controllerName, $dataClass);
+    }
+
+    /**
+     * Runs the component controller for already normalized data.
+     *
+     * @param mixed $data The normalized component data.
+     * @param string $controllerName The controller name.
+     * @param string|null $dataClass The typed data class.
+     * @return array
+     */
+    private function buildControllerArgs($data, $controllerName, ?string $dataClass): array
+    {
         if (!array_key_exists($controllerName, $this->controllers)) {
             $controllerLocation = $this->locateController(ucfirst($controllerName));
             $this->controllers[$controllerName] = $controllerLocation
@@ -657,12 +725,19 @@ class Register
      */
     private function getAllowedDataClasses(?string $dataClass): array
     {
+        $cacheKey = $dataClass ?? '';
+
+        $cachedAllowedClasses = self::$allowedDataClassesCache[$cacheKey] ?? null;
+        if ($cachedAllowedClasses !== null) {
+            return $cachedAllowedClasses;
+        }
+
         $allowedClasses = [];
         $visitedClasses = [];
 
         $this->collectAllowedDataClasses($dataClass, $allowedClasses, $visitedClasses);
 
-        return array_values(array_unique($allowedClasses));
+        return self::$allowedDataClassesCache[$cacheKey] = array_values(array_unique($allowedClasses));
     }
 
     /**

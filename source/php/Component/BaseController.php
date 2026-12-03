@@ -43,6 +43,7 @@ class BaseController
     private static array $namespacePartsCache = [];
     private static array $filterNameCache = [];
     private static array $defaultContextCache = [];
+    private static array $baseClassCache = [];
 
     /**
      * Run init
@@ -278,9 +279,11 @@ class BaseController
         }
 
         //Store locally
+        $baseClass = $this->getBaseClass();
+
         if (isset($this->data['classList']) && is_array($this->data['classList'])) {
             $class = $this->data['classList'];
-            array_unshift($class, (string) $this->getBaseClass());
+            array_unshift($class, (string) $baseClass);
         } else {
             $class = array();
         }
@@ -288,7 +291,7 @@ class BaseController
         $namespaceParts = $this->getNameSpaceParts();
         $componentName = end($namespaceParts);
 
-        $class = (new ClassFilter($componentName, $this->getBaseClass(), $this->data['context']))->apply($class, $applyFilters);
+        $class = (new ClassFilter($componentName, $baseClass, $this->data['context']))->apply($class, $applyFilters);
 
         //Return manipulated classes as array
         if ($implode === false) {
@@ -326,6 +329,13 @@ class BaseController
             return $this->data['baseClass'];
         }
 
+        $cacheKey = get_class($this) . '|' . $className . '|' . ($isModifier ? '1' : '0');
+
+        $cachedBaseClass = self::$baseClassCache[$cacheKey] ?? null;
+        if ($cachedBaseClass !== null) {
+            return $cachedBaseClass;
+        }
+
         //Create string
         $namespaceParts = $this->getNamespaceParts();
 
@@ -333,7 +343,7 @@ class BaseController
         $separator = $isModifier ? '--' : '__';
 
         //Create array of items
-        return strtolower(
+        return self::$baseClassCache[$cacheKey] = strtolower(
             implode(
                 '',
                 [
