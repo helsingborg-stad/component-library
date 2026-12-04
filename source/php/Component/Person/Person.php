@@ -38,6 +38,6 @@ class Person extends \ComponentLibrary\Component\BaseController
         $this->data['fullTitle'] = implode(', ', $this->data['fullTitle']);
 
         // Email
-        $this->data['email'] = !empty($email) ? $email : false;
+        $this->data['email'] = !empty($email) ? $email : null;
     }
 }

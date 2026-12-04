@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace ComponentLibrary\Component\Signature;
 
+use ComponentLibrary\Integrations\Image\ImageInterface;
+
 /**
  * Typed input contract for the Signature component.
  */
@@ -12,7 +14,7 @@ final class SignatureData
     public function __construct(
         public string $author = '',
         public string $authorRole = '',
-        public string $avatar = '',
+        public string|ImageInterface|null $avatar = null,
         public string $avatar_size = 'md',
         public string $published = '',
         public string $updated = '',
