@@ -1,3 +1,4 @@
+@if ($image)
 <div class="{{$baseClass}}__image">
     @image([
         'src'=> $image,
@@ -7,6 +8,7 @@
     ])
     @endimage
 </div>
+@endif
     @if ($overlay)
         <div class="{{ $baseClass }}__overlay"></div>
     @endif

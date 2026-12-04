@@ -22,7 +22,7 @@ class Hero extends \ComponentLibrary\Component\BaseController
             $this->data['classList'][] = $this->getBaseClass() . '--video';
         }
 
-        if (!$video) {
+        if (!$video && $image) {
             $this->data['classList'][] = $this->getBaseClass() . '--image';
         }
 
@@ -72,7 +72,8 @@ class Hero extends \ComponentLibrary\Component\BaseController
 
         //Overlay
         if (
-            ($title || $paragraph || $byline || $meta)
+            ($image || $video)
+            && ($title || $paragraph || $byline || $meta)
             && $this->data['heroView'] !== 'callToActions'
         ) {
             $this->data['classList'][] = $this->getBaseClass() . '--overlay';

@@ -105,6 +105,7 @@ class HeroTest extends \PHPUnit\Framework\TestCase
             $this->getComponentData([
                 'title' => 'Title',
                 'contentBackground' => true,
+                'image' => 'https://example.com/hero.jpg',
             ]),
             new \ComponentLibrary\Cache\StaticCache(),
             new \ComponentLibrary\Helper\TagSanitizer(),
@@ -116,6 +117,32 @@ class HeroTest extends \PHPUnit\Framework\TestCase
         $this->assertContains('c-hero--has-content-background-color', $data['classList']);
         $this->assertArrayNotHasKey('contentStyles', $data);
         $this->assertNotContains('c-hero--has-contrast-color', $data['classList']);
+    }
+
+    /** @dataProvider backgroundMediaProvider */
+    public function testMediaModifiersAndOverlayRequireMedia($image, $video, $modifier, $hasOverlay)
+    {
+        $component = new \ComponentLibrary\Component\Hero\Hero(
+            $this->getComponentData(['title' => 'Title', 'image' => $image, 'video' => $video]),
+            new \ComponentLibrary\Cache\StaticCache(),
+            new \ComponentLibrary\Helper\TagSanitizer(),
+        );
+        $data = $component->getData();
+        $this->assertSame($hasOverlay, $data['overlay']);
+        foreach (['c-hero--image', 'c-hero--video'] as $candidate) {
+            $this->assertSame($candidate === $modifier, in_array($candidate, $data['classList'], true));
+        }
+        $this->assertSame($hasOverlay, in_array('c-hero--overlay', $data['classList'], true));
+    }
+
+    public function backgroundMediaProvider()
+    {
+        return [
+            'no media' => [false, false, null, false],
+            'image' => ['https://example.com/hero.jpg', false, 'c-hero--image', true],
+            'video' => [false, 'https://example.com/hero.mp4', 'c-hero--video', true],
+            'video with poster image' => ['https://example.com/hero.jpg', 'https://example.com/hero.mp4', 'c-hero--video', true],
+        ];
     }
 
     private function getComponentData(array $data)
