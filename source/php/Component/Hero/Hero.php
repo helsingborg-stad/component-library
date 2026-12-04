@@ -13,6 +13,7 @@ class Hero extends \ComponentLibrary\Component\BaseController
         $this->data['attributeList']['aria-label'] = $ariaLabel;
         $this->data['linkArgs'] = null;
         $this->data['buttonArgs'] = null;
+        $this->data['buttons'] = [];
 
         if ($stretch) {
             $this->data['classList'][] = $this->getBaseClass() . '--stretch';
@@ -67,20 +68,20 @@ class Hero extends \ComponentLibrary\Component\BaseController
         }
 
         if (!empty($contentBackgroundColor) && ($title || $paragraph || $byline || $meta)) {
-            $this->data['overlay'] = false;
             $this->data['classList'][] = $this->getBaseClass() . '--has-content-background-color';
-            $this->data['contentStyles'] .= "background-color: $contentBackgroundColor;";
+            $this->data['contentStyles'] .= "--c-hero--content-background-color: $contentBackgroundColor;";
         }
 
         if (!empty($textColor)) {
             $this->data['classList'][] = $this->getBaseClass() . '--has-contrast-color';
-            $this->data['contentStyles'] .= "color: $textColor;";
+            $this->data['contentStyles'] .= $heroView === 'callToActions'
+                ? "color: $textColor;"
+                : "--c-hero--content-text-color: $textColor;";
         }
 
         //Overlay
         if (
-            empty($contentBackgroundColor)
-            && ($title || $paragraph || $byline || $meta)
+            ($title || $paragraph || $byline || $meta)
             && $this->data['heroView'] !== 'callToActions'
         ) {
             $this->data['classList'][] = $this->getBaseClass() . '--overlay';
@@ -178,7 +179,7 @@ class Hero extends \ComponentLibrary\Component\BaseController
 
     private function callToActions($customHeroData)
     {
-        if ($customHeroData['mediaFirst'] === true) {
+        if (($customHeroData['mediaFirst'] ?? false) === true) {
             $this->data['classList'][] = $this->getBaseClass() . '--media-first';
         }
 

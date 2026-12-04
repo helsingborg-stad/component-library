@@ -47,7 +47,7 @@
             @endimage
         </div>
 
-        @includeWhen($video || $hasAnimation, 'Hero.partials.controls')
+        @includeWhen($image || $video || $hasAnimation, 'Hero.partials.controls')
 
         @if ($video)
             <div class="o-container {{ $baseClass }}__container">

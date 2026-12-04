@@ -99,6 +99,26 @@ class HeroTest extends \PHPUnit\Framework\TestCase
         );
     }
 
+    public function testContentBackgroundKeepsOverlayAvailableForCssToggle()
+    {
+        $component = new \ComponentLibrary\Component\Hero\Hero(
+            $this->getComponentData([
+                'title' => 'Title',
+                'contentBackgroundColor' => '#ffffff',
+                'textColor' => '#111111',
+            ]),
+            new \ComponentLibrary\Cache\StaticCache(),
+            new \ComponentLibrary\Helper\TagSanitizer(),
+        );
+        $component->init();
+        $data = $component->getData();
+
+        $this->assertTrue($data['overlay']);
+        $this->assertContains('c-hero--has-content-background-color', $data['classList']);
+        $this->assertStringContainsString('--c-hero--content-background-color: #ffffff;', $data['contentStyles']);
+        $this->assertStringContainsString('--c-hero--content-text-color: #111111;', $data['contentStyles']);
+    }
+
     private function getComponentData(array $data)
     {
         $default = (new \ComponentLibrary\ComponentConfiguration\ComponentDataReflector())->getDefaultArguments(\ComponentLibrary\Component\Hero\HeroData::class);
