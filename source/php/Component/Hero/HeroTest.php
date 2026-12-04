@@ -104,8 +104,7 @@ class HeroTest extends \PHPUnit\Framework\TestCase
         $component = new \ComponentLibrary\Component\Hero\Hero(
             $this->getComponentData([
                 'title' => 'Title',
-                'contentBackgroundColor' => '#ffffff',
-                'textColor' => '#111111',
+                'contentBackground' => true,
             ]),
             new \ComponentLibrary\Cache\StaticCache(),
             new \ComponentLibrary\Helper\TagSanitizer(),
@@ -115,8 +114,8 @@ class HeroTest extends \PHPUnit\Framework\TestCase
 
         $this->assertTrue($data['overlay']);
         $this->assertContains('c-hero--has-content-background-color', $data['classList']);
-        $this->assertStringContainsString('--c-hero--content-background-color: #ffffff;', $data['contentStyles']);
-        $this->assertStringContainsString('--c-hero--content-text-color: #111111;', $data['contentStyles']);
+        $this->assertArrayNotHasKey('contentStyles', $data);
+        $this->assertNotContains('c-hero--has-contrast-color', $data['classList']);
     }
 
     private function getComponentData(array $data)

@@ -9,7 +9,6 @@ class Hero extends \ComponentLibrary\Component\BaseController
         //Extract array for eazy access (fetch only)
         extract($this->data);
 
-        $this->data['contentStyles'] = '';
         $this->data['attributeList']['aria-label'] = $ariaLabel;
         $this->data['linkArgs'] = null;
         $this->data['buttonArgs'] = null;
@@ -67,16 +66,8 @@ class Hero extends \ComponentLibrary\Component\BaseController
             $this->data['classList'][] = $this->getBaseClass() . '--apply-shadows';
         }
 
-        if (!empty($contentBackgroundColor) && ($title || $paragraph || $byline || $meta)) {
+        if ($contentBackground) {
             $this->data['classList'][] = $this->getBaseClass() . '--has-content-background-color';
-            $this->data['contentStyles'] .= "--c-hero--content-background-color: $contentBackgroundColor;";
-        }
-
-        if (!empty($textColor)) {
-            $this->data['classList'][] = $this->getBaseClass() . '--has-contrast-color';
-            $this->data['contentStyles'] .= $heroView === 'callToActions'
-                ? "color: $textColor;"
-                : "--c-hero--content-text-color: $textColor;";
         }
 
         //Overlay
@@ -101,10 +92,6 @@ class Hero extends \ComponentLibrary\Component\BaseController
             $this->data['hasAnimation'] = true;
         } else {
             $this->data['hasAnimation'] = false;
-        }
-
-        if ($background) {
-            $this->data['background'] = 'background:' . $background . ';';
         }
 
         // Check if button args and only single button
@@ -140,16 +127,11 @@ class Hero extends \ComponentLibrary\Component\BaseController
             foreach ($customHeroData['modifiers'] as $modifier) {
                 $this->data['classList'][] = $this->getBaseClass() . '--' . $modifier;
 
-                if ($modifier === 'overflow') {
-                    $this->data['background'] = $background
-                        ? 'background: ' . $background . ';'
-                        : ($image ? 'background-image:url(' . $image . ')' . ';' : '');
-                }
+
             }
         }
 
         $this->data['hasContent'] = $this->hasContent();
-        $this->data['contentStyles'] = $this->sanitizeInlineCss($this->data['contentStyles']);
     }
 
     private function getTextAlignmentClass(string $textAlignment)

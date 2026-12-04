@@ -20,6 +20,11 @@ class HeroDataTest extends TestCase
         static::assertInstanceOf(ComponentConfig::class, $config);
         static::assertSame('hero', $config->slug);
         static::assertSame(HeroData::class, $config->data);
+        static::assertArrayNotHasKey('textColor', $defaults);
+        static::assertArrayNotHasKey('textColor', $types);
+        static::assertArrayNotHasKey('background', $defaults);
+        static::assertArrayNotHasKey('contentBackgroundColor', $defaults);
+        static::assertSame('boolean', $types['contentBackground']);
         static::assertFalse($defaults['animation']);
         static::assertSame('string|boolean', $types['animation']);
     }

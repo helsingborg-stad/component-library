@@ -1,4 +1,4 @@
-<div class="{{ $baseClass }}__content" style="{{ $contentStyles }}">
+<div class="{{ $baseClass }}__content">
                 
     @if( $linkArgs )
         @link($linkArgs)

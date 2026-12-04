@@ -1,5 +1,3 @@
-    <div class="{{$baseClass}}__background" style="{{$background}}">
-    </div>
         <div class="o-container">
               @group([
                 'wrap' => 'wrap',
