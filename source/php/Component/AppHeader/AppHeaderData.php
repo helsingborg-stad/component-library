@@ -5,10 +5,11 @@ declare(strict_types=1);
 namespace ComponentLibrary\Component\AppHeader;
 
 /**
- * Typed input contract for the AppHeader component.
+ * Typed input contract for the AppHeader component: [back button + before] title [after].
  *
- * Named slots: "start" (after the back button) and "end" (actions such as share or favorite).
- * Buttons in the slots should use the class "c-appheader__button".
+ * Named slots for actions, rendered with @button (style basic):
+ * - "before": actions before the title, after the back button (e.g. show favorites).
+ * - "after": actions after the title (e.g. share, save as favorite, filter).
  */
 final class AppHeaderData
 {

@@ -13,7 +13,7 @@ class AppFooterTest extends TestCase
      */
     public function testConfig()
     {
-        $config = require __DIR__ . '/config.php';
+        $config = require_once __DIR__ . '/config.php';
 
         $this->assertInstanceOf(ComponentConfig::class, $config);
         $this->assertSame('appFooter', $config->slug);
@@ -21,21 +21,33 @@ class AppFooterTest extends TestCase
     }
 
     /**
-     * @testdox normalizes items, accepts icons as arrays and skips incomplete items
+     * @testdox keeps menu items for the nav, accepts icon names and skips incomplete items
      */
     public function testItems()
     {
         $items = $this->create(['items' => [
-            ['label' => 'Hem', 'href' => '/hem/', 'icon' => ['icon' => 'home'], 'active' => 1],
+            ['id' => 1, 'label' => 'Hem', 'href' => '/hem/', 'icon' => ['icon' => 'home'], 'active' => 1, 'ancestor' => false],
             ['label' => 'Evenemang', 'href' => '/kalender/', 'icon' => 'calendar_month'],
             ['label' => '', 'href' => '/tom/'],
             'not an item',
         ]])->getData()['items'];
 
-        $this->assertSame([
-            ['label' => 'Hem', 'href' => '/hem/', 'icon' => 'home', 'active' => true],
-            ['label' => 'Evenemang', 'href' => '/kalender/', 'icon' => 'calendar_month', 'active' => false],
-        ], $items);
+        $this->assertCount(2, $items);
+        $this->assertSame(1, $items[0]['id'], 'Other menu item keys are kept');
+        $this->assertSame(['icon' => 'home', 'size' => 'lg', 'filled' => true], $items[0]['icon']);
+        $this->assertTrue($items[0]['active']);
+        $this->assertSame(['icon' => 'calendar_month', 'size' => 'lg', 'filled' => false], $items[1]['icon']);
+        $this->assertFalse($items[1]['active']);
+    }
+
+    /**
+     * @testdox with icon only, the label is kept for screen readers
+     */
+    public function testIconOnlyLabel()
+    {
+        $items = $this->create(['iconOnly' => true, 'items' => [['label' => 'Mitt kort', 'href' => '/mitt-kort/']]])->getData()['items'];
+
+        $this->assertSame('<span class="u-sr__only">Mitt kort</span>', $items[0]['label']);
     }
 
     /**

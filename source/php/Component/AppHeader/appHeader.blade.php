@@ -1,22 +1,34 @@
 <!-- appHeader.blade.php -->
 <{{ $componentElement }} class="{{ $class }}" {!! $attribute !!}>
-    <div class="{{ $baseClass }}__start">
+    <div class="{{ $baseClass }}__before">
         @if ($hasBackButton)
-            <a class="{{ $baseClass }}__button {{ $baseClass }}__back" href="{{ $backHref }}" aria-label="{{ $backLabel }}">
-                @icon(['icon' => 'arrow_back_ios_new', 'size' => 'md'])
-                @endicon
-            </a>
+            @button([
+                'href' => $backHref,
+                'style' => 'basic',
+                'color' => 'inherit',
+                'icon' => 'arrow_back_ios_new',
+                'text' => $backLabel,
+                'classListText' => ['u-sr__only'],
+                'classList' => [$baseClass . '__back'],
+            ])
+            @endbutton
         @endif
-        @if ($startHasData)
-            {!! $start !!}
+        @if ($beforeHasData)
+            {!! $before !!}
         @endif
     </div>
 
-    <div class="{{ $baseClass }}__title">{{ $title }}</div>
+    @typography([
+        'element' => 'span',
+        'variant' => 'h4',
+        'classList' => [$baseClass . '__title'],
+    ])
+        {{ $title }}
+    @endtypography
 
-    <div class="{{ $baseClass }}__end">
-        @if ($endHasData)
-            {!! $end !!}
+    <div class="{{ $baseClass }}__after">
+        @if ($afterHasData)
+            {!! $after !!}
         @endif
     </div>
 </{{ $componentElement }}>

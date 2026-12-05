@@ -9,5 +9,5 @@ return new ComponentConfig(
     slug: 'appFooter',
     view: 'appFooter.blade.php',
     data: AppFooterData::class,
-    dependencies: ['sass' => ['components' => ['appfooter', 'icon']]],
+    dependencies: ['sass' => ['components' => ['appfooter', 'nav', 'icon']]],
 );

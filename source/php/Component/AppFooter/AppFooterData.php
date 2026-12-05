@@ -7,8 +7,8 @@ namespace ComponentLibrary\Component\AppFooter;
 /**
  * Typed input contract for the AppFooter component.
  *
- * Items: ['label' => string, 'href' => string, 'icon' => string|array, 'active' => bool].
- * The icon is a material icon name, or ['icon' => name] as menu items from Municipio have it.
+ * Items follow the menu item contract of the Nav component (e.g. menu items from Municipio):
+ * ['label' => string, 'href' => string, 'icon' => ['icon' => string] (or a name), 'active' => bool, ...].
  */
 final class AppFooterData
 {

@@ -9,5 +9,5 @@ return new ComponentConfig(
     slug: 'appHeader',
     view: 'appHeader.blade.php',
     data: AppHeaderData::class,
-    dependencies: ['sass' => ['components' => ['appheader', 'icon']]],
+    dependencies: ['sass' => ['components' => ['appheader', 'button', 'typography', 'icon']]],
 );

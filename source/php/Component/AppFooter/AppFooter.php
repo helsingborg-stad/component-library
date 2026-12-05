@@ -3,7 +3,7 @@
 namespace ComponentLibrary\Component\AppFooter;
 
 /**
- * The tab bar at the bottom of a site shown as an app.
+ * The tab bar at the bottom of a site shown as an app: a horizontal Nav with the menu items.
  */
 class AppFooter extends \ComponentLibrary\Component\BaseController
 {
@@ -19,15 +19,17 @@ class AppFooter extends \ComponentLibrary\Component\BaseController
             $this->data['classList'][] = $this->getBaseClass('icon-only', true);
         }
 
-        $this->data['items'] = $this->normalizeItems($this->data['items'] ?? []);
+        $this->data['items'] = $this->prepareItems($this->data['items'] ?? [], !empty($this->data['iconOnly']));
         $this->data['attributeList']['aria-label'] = $this->data['ariaLabel'] ?? 'App navigation';
         $this->data['attributeList']['style'] = trim(($this->data['attributeList']['style'] ?? '') . ' --c-appfooter--items: ' . max(1, count($this->data['items'])) . ';');
     }
 
     /**
-     * Items with a label and a link, the icon as a name and active as a boolean.
+     * Menu items for the Nav component: items without a label or link are left out, an icon given as a
+     * name becomes ['icon' => name], and the active tab's icon is filled. With icon only, the label is
+     * kept for screen readers (u-sr__only).
      */
-    public function normalizeItems(array $items): array
+    public function prepareItems(array $items, bool $iconOnly = false): array
     {
         $result = [];
 
@@ -36,14 +38,21 @@ class AppFooter extends \ComponentLibrary\Component\BaseController
                 continue;
             }
 
-            $icon = $item['icon'] ?? '';
+            $icon = $item['icon'] ?? [];
+            $icon = is_array($icon) ? $icon : ['icon' => (string) $icon];
 
-            $result[] = [
-                'label'  => (string) $item['label'],
-                'href'   => (string) $item['href'],
-                'icon'   => is_array($icon) ? (string) ($icon['icon'] ?? '') : (string) $icon,
+            if (!empty($icon['icon'])) {
+                $icon['size']   = $icon['size'] ?? 'lg';
+                $icon['filled'] = !empty($item['active']);
+            }
+
+            $result[] = array_merge($item, [
+                'label'  => $iconOnly
+                    ? '<span class="u-sr__only">' . htmlspecialchars((string) $item['label'], ENT_QUOTES) . '</span>'
+                    : (string) $item['label'],
+                'icon'   => $icon,
                 'active' => !empty($item['active']),
-            ];
+            ]);
         }
 
         return $result;

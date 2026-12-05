@@ -13,7 +13,7 @@ class AppHeaderTest extends TestCase
      */
     public function testConfig()
     {
-        $config = require __DIR__ . '/config.php';
+        $config = require_once __DIR__ . '/config.php';
 
         $this->assertInstanceOf(ComponentConfig::class, $config);
         $this->assertSame('appHeader', $config->slug);
@@ -39,14 +39,14 @@ class AppHeaderTest extends TestCase
     }
 
     /**
-     * @testdox start and end slots are empty by default
+     * @testdox the before and after slots are empty by default
      */
     public function testEmptySlots()
     {
         $data = $this->create()->getData();
 
-        $this->assertFalse($data['startHasData']);
-        $this->assertFalse($data['endHasData']);
+        $this->assertFalse($data['beforeHasData']);
+        $this->assertFalse($data['afterHasData']);
     }
 
     private function create(array $data = []): AppHeader
