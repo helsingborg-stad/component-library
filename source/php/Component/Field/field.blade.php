@@ -1,9 +1,13 @@
 <!-- field.blade.php -->
 <div class="{{$class}}" {!! $attribute !!}>
     
-    @if(!empty($label))
+    @if(!empty($label) || $labelContentSlotHasData)
         <label class="{{$baseClass}}__label {{$hideLabel ? 'u-sr__only' : ''}}" for="input_{{ $id }}" id="label_{{ $id }}">
-            {{$label}}
+            @if($labelContentSlotHasData)
+                {!! $labelContent !!}
+            @else
+                {{$label}}
+            @endif
             @if($required)
                 <span class="u-color__text--danger" aria-hidden="true">*</span>
             @endif

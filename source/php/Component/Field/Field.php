@@ -114,9 +114,13 @@ class Field extends \ComponentLibrary\Component\Form\Form
             $this->data['fieldAttributeList']['style'] = 'resize: none;';
         }
 
+        //Label slot, replaces the label text when provided
+        $this->data['labelContentSlotHasData'] = $this->slotHasData('labelContent');
+
         //Label visibility
-        $this->data['showLabel'] = !$hideLabel && !empty($label);
-        if ($this->data['showLabel']) {
+        $hasLabel = !empty($label) || $this->data['labelContentSlotHasData'];
+        $this->data['showLabel'] = !$hideLabel && $hasLabel;
+        if ($this->data['showLabel'] || (empty($label) && $this->data['labelContentSlotHasData'])) {
             $this->data['fieldAttributeList']['aria-labelledby'] = 'label_' . $id;
         } else {
             $this->data['fieldAttributeList']['aria-label'] = $label;
