@@ -146,7 +146,6 @@ class ComponentDataReflectorTest extends TestCase
         $reflector->getPropertyDefinitions(ButtonData::class);
 
         $cacheProperty = new \ReflectionProperty(ComponentDataReflector::class, 'definitionCache');
-        $cacheProperty->setAccessible(true);
         $cache = $cacheProperty->getValue();
         static::assertArrayHasKey(ButtonData::class, $cache);
 
