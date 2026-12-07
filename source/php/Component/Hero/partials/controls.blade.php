@@ -1,21 +1,15 @@
-<div class="{{ $baseClass }}__controls" data-js-toggle-item="toggle-animation" js-video-control data-js-toggle-class="is-paused"> 
+<button type="button" aria-label="Play or pause Hero media" class="{{ $baseClass }}__controls">
         @icon([
             'icon' => 'pause_circle',
             'size' => 'xl',
-            'classList' => [$baseClass . '__animation-pause-button'],
-            'attributeList' => [
-                'data-js-toggle-trigger' => 'toggle-animation'
-            ]
+            'classList' => [$baseClass . '__animation-pause-button']
         ])
         @endicon
 
         @icon([
             'icon' => 'play_circle',
             'size' => 'xl',
-            'classList' => [$baseClass . '__animation-play-button'],
-            'attributeList' => [
-                'data-js-toggle-trigger' => 'toggle-animation'
-            ]
+            'classList' => [$baseClass . '__animation-play-button']
         ])
         @endicon
-    </div>
+    </button>

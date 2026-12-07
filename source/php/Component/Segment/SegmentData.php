@@ -19,13 +19,11 @@ final class SegmentData
         public string|ImageInterface|bool $image = false,
         public string|bool $background = false,
         public string|bool $backgroundOverlay = false,
-        public string $textColor = 'dark',
         public string $height = 'content',
         public bool $paddingTop = true,
         public bool $paddingBottom = true,
         public string $textAlignment = 'top',
         public bool $reverseColumns = false,
-        public string|bool $overlay = false,
         public bool $stretch = false,
         public array|bool $buttons = false,
         public string|bool $date = false,
@@ -37,5 +35,6 @@ final class SegmentData
         public bool $hasPlaceholder = true,
         public array|bool $lang = ['visit' => 'Visit'],
         public bool $containerAware = false,
+        public string $linkTarget = '_top',
     ) {}
 }

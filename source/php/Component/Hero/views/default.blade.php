@@ -1,4 +1,5 @@
-<div class="{{$baseClass}}__image" data-js-toggle-item="toggle-animation" data-js-toggle-class="u-animation--pause">
+@if ($image)
+<div class="{{$baseClass}}__image">
     @image([
         'src'=> $image,
         'cover' => true,
@@ -7,11 +8,12 @@
     ])
     @endimage
 </div>
+@endif
     @if ($overlay)
         <div class="{{ $baseClass }}__overlay"></div>
     @endif
 
-    @includeWhen($video || $hasAnimation, 'Hero.partials.controls')
+    @includeWhen($image || $video || $hasAnimation, 'Hero.partials.controls')
 
     @if ($hasContent || $video)
 

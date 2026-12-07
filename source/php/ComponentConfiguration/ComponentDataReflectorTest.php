@@ -115,4 +115,69 @@ class ComponentDataReflectorTest extends TestCase
             'typography' => [TypographyData::class],
         ];
     }
+
+    public function testCachedDefinitionsMatchFreshReflectionForEveryComponentDataClass(): void
+    {
+        $dataClasses = self::getComponentDataClasses();
+        static::assertNotEmpty($dataClasses);
+
+        ComponentDataReflector::clearCache();
+        $reflector = new ComponentDataReflector();
+
+        $cached = [];
+        foreach ($dataClasses as $dataClass) {
+            $reflector->getPropertyDefinitions($dataClass);
+            $cached[$dataClass] = $reflector->getPropertyDefinitions($dataClass);
+        }
+
+        foreach ($dataClasses as $dataClass) {
+            ComponentDataReflector::clearCache();
+            $fresh = (new ComponentDataReflector())->getPropertyDefinitions($dataClass);
+
+            static::assertEquals($fresh, $cached[$dataClass], $dataClass);
+        }
+    }
+
+    public function testRepeatedLookupsAreServedFromTheCache(): void
+    {
+        ComponentDataReflector::clearCache();
+        $reflector = new ComponentDataReflector();
+
+        $reflector->getPropertyDefinitions(ButtonData::class);
+
+        $cacheProperty = new \ReflectionProperty(ComponentDataReflector::class, 'definitionCache');
+        $cache = $cacheProperty->getValue();
+        static::assertArrayHasKey(ButtonData::class, $cache);
+
+        // Poison the cache entry: a cache hit must return it, even from a new instance.
+        $cache[ButtonData::class]['href']['type'] = 'cache-hit';
+        $cacheProperty->setValue(null, $cache);
+
+        $second = new ComponentDataReflector();
+        static::assertSame('cache-hit', $second->getPropertyDefinitions(ButtonData::class)['href']['type']);
+        static::assertSame('cache-hit', $second->getArgumentTypes(ButtonData::class)['href']);
+
+        ComponentDataReflector::clearCache();
+        static::assertSame('string|NULL', $second->getPropertyDefinitions(ButtonData::class)['href']['type']);
+    }
+
+    /**
+     * @return array<int, class-string>
+     */
+    private static function getComponentDataClasses(): array
+    {
+        $dataClasses = [];
+
+        $files = glob(dirname(__DIR__) . '/Component/*/*Data.php');
+
+        foreach (is_array($files) ? $files : [] as $file) {
+            $className = 'ComponentLibrary\\Component\\' . basename(dirname($file)) . '\\' . basename($file, '.php');
+
+            if (class_exists($className)) {
+                $dataClasses[] = $className;
+            }
+        }
+
+        return $dataClasses;
+    }
 }

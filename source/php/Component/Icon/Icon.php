@@ -181,8 +181,10 @@ class Icon extends \ComponentLibrary\Component\BaseController
      */
     private function getAltText($icon)
     {
-        if (array_key_exists($icon, $this->altText())) {
-            return $this->altTextPrefix() . $this->altText()[$icon];
+        $altText = $this->altText();
+
+        if (array_key_exists($icon, $altText)) {
+            return $this->altTextPrefix() . $altText[$icon];
         }
         return $this->altTextPrefix() . $this->altTextUndefined();
     }

@@ -9,10 +9,10 @@ class Hero extends \ComponentLibrary\Component\BaseController
         //Extract array for eazy access (fetch only)
         extract($this->data);
 
-        $this->data['contentStyles'] = '';
         $this->data['attributeList']['aria-label'] = $ariaLabel;
         $this->data['linkArgs'] = null;
         $this->data['buttonArgs'] = null;
+        $this->data['buttons'] = [];
 
         if ($stretch) {
             $this->data['classList'][] = $this->getBaseClass() . '--stretch';
@@ -22,7 +22,7 @@ class Hero extends \ComponentLibrary\Component\BaseController
             $this->data['classList'][] = $this->getBaseClass() . '--video';
         }
 
-        if (!$video) {
+        if (!$video && $image) {
             $this->data['classList'][] = $this->getBaseClass() . '--image';
         }
 
@@ -66,20 +66,13 @@ class Hero extends \ComponentLibrary\Component\BaseController
             $this->data['classList'][] = $this->getBaseClass() . '--apply-shadows';
         }
 
-        if (!empty($contentBackgroundColor) && ($title || $paragraph || $byline || $meta)) {
-            $this->data['overlay'] = false;
+        if ($contentBackground) {
             $this->data['classList'][] = $this->getBaseClass() . '--has-content-background-color';
-            $this->data['contentStyles'] .= "background-color: $contentBackgroundColor;";
-        }
-
-        if (!empty($textColor)) {
-            $this->data['classList'][] = $this->getBaseClass() . '--has-contrast-color';
-            $this->data['contentStyles'] .= "color: $textColor;";
         }
 
         //Overlay
         if (
-            empty($contentBackgroundColor)
+            ($image || $video)
             && ($title || $paragraph || $byline || $meta)
             && $this->data['heroView'] !== 'callToActions'
         ) {
@@ -102,10 +95,6 @@ class Hero extends \ComponentLibrary\Component\BaseController
             $this->data['hasAnimation'] = false;
         }
 
-        if ($background) {
-            $this->data['background'] = 'background:' . $background . ';';
-        }
-
         // Check if button args and only single button
         if (!empty($buttonArgs) && is_array($buttonArgs) && isset($buttonArgs['href'])) {
             if (!empty($buttonArgs['href']) && isset($buttonArgs['text']) && !empty($buttonArgs['text'])) {
@@ -115,6 +104,7 @@ class Hero extends \ComponentLibrary\Component\BaseController
             if (!empty($buttonArgs['href']) && (!isset($buttonArgs['text']) || empty($buttonArgs['text']))) {
                 $this->data['linkArgs'] = array(
                     'href' => $buttonArgs['href'],
+                    'target' => $buttonArgs['target'] ?? $buttonArgs['attributeList']['target'] ?? '_top',
                     'classList' => ["{$this->getBaseClass()}__content--link"],
                 );
             }
@@ -138,16 +128,11 @@ class Hero extends \ComponentLibrary\Component\BaseController
             foreach ($customHeroData['modifiers'] as $modifier) {
                 $this->data['classList'][] = $this->getBaseClass() . '--' . $modifier;
 
-                if ($modifier === 'overflow') {
-                    $this->data['background'] = $background
-                        ? 'background: ' . $background . ';'
-                        : ($image ? 'background-image:url(' . $image . ')' . ';' : '');
-                }
+
             }
         }
 
         $this->data['hasContent'] = $this->hasContent();
-        $this->data['contentStyles'] = $this->sanitizeInlineCss($this->data['contentStyles']);
     }
 
     private function getTextAlignmentClass(string $textAlignment)
@@ -177,7 +162,7 @@ class Hero extends \ComponentLibrary\Component\BaseController
 
     private function callToActions($customHeroData)
     {
-        if ($customHeroData['mediaFirst'] === true) {
+        if (($customHeroData['mediaFirst'] ?? false) === true) {
             $this->data['classList'][] = $this->getBaseClass() . '--media-first';
         }
 

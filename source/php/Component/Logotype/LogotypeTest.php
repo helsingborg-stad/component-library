@@ -21,7 +21,7 @@ class LogotypeTest extends TestCase
         $this->assertContains('c-logotype--is-maskable', $data['classList']);
     }
 
-    public function testMaskableAttributesAreNotAddedForNonSvgSource(): void
+    public function testMaskableAttributesAreAddedForNonSvgSource(): void
     {
         $controller = $this->getController([
             'maskable' => true,
@@ -30,9 +30,19 @@ class LogotypeTest extends TestCase
 
         $data = $controller->getData();
 
-        $this->assertArrayNotHasKey('data-logotype-maskable', $data['attributeList']);
-        $this->assertArrayNotHasKey('data-logotype-maskable-src', $data['attributeList']);
-        $this->assertNotContains('c-logotype--is-maskable', $data['classList']);
+        $this->assertSame('true', $data['attributeList']['data-logotype-maskable']);
+        $this->assertSame('/assets/logo.png', $data['attributeList']['data-logotype-maskable-src']);
+        $this->assertContains('c-logotype--is-maskable', $data['classList']);
+    }
+
+    public function testOrdinaryLogotypeIsPreparedButMaskIsOffByDefault(): void
+    {
+        $controller = $this->getController(['src' => 'data:image/svg+xml;base64,PHN2Zz4=']);
+        $data = $controller->getData();
+
+        $this->assertSame('true', $data['attributeList']['data-logotype-maskable']);
+        $this->assertStringContainsString('--c-logotype--mask-image: url("data:image/svg+xml;base64,PHN2Zz4=")', $data['attributeList']['style']);
+        $this->assertStringContainsString('--c-logotype--mask-default: 0', $data['attributeList']['style']);
     }
 
     public function testMaskableAttributesAreAddedForSvgSourceWithQueryString(): void

@@ -9,5 +9,5 @@ return new ComponentConfig(
     slug: 'logotypegrid',
     view: 'logotypegrid.blade.php',
     data: LogotypegridData::class,
-    dependencies: ['sass' => ['components' => ['logotypegrid', 'logotype', 'image']]],
+    dependencies: ['sass' => ['components' => ['logotypegrid', 'logotype', 'image', 'slider', 'button', 'icon']]],
 );
