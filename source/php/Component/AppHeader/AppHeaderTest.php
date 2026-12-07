@@ -49,10 +49,20 @@ class AppHeaderTest extends TestCase
         $this->assertFalse($data['afterHasData']);
     }
 
+    /**
+     * @testdox the title is a heading for assistive technology only with a heading level from 1 to 6
+     */
+    public function testTitleHeadingLevel()
+    {
+        $this->assertSame([], $this->create()->getData()['titleAttributes']);
+        $this->assertSame(['role' => 'heading', 'aria-level' => '1'], $this->create(['titleHeadingLevel' => 1])->getData()['titleAttributes']);
+        $this->assertSame([], $this->create(['titleHeadingLevel' => 7])->getData()['titleAttributes']);
+    }
+
     private function create(array $data = []): AppHeader
     {
         return new AppHeader(
-            array_merge(['title' => 'Kulturkortet', 'backHref' => '', 'backLabel' => 'Back', 'color' => 'secondary', 'componentElement' => 'header'], $data),
+            array_merge(['title' => 'Kulturkortet', 'backHref' => '', 'backLabel' => 'Back', 'color' => 'secondary', 'componentElement' => 'header', 'titleHeadingLevel' => 0], $data),
             $this->createMock(CacheInterface::class),
             new \ComponentLibrary\Helper\TagSanitizer(),
         );

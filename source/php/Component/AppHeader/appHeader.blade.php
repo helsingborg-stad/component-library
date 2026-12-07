@@ -22,6 +22,7 @@
         'element' => 'span',
         'variant' => 'h4',
         'classList' => [$baseClass . '__title'],
+        'attributeList' => $titleAttributes,
     ])
         {{ $title }}
     @endtypography
