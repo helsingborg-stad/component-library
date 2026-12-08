@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace ComponentLibrary\Component\Select;
 
+use Illuminate\View\ComponentSlot;
+
 /**
  * Typed input contract for the Select component.
  */
@@ -29,5 +31,6 @@ final class SelectData
         public ?bool $search = null,
         public string $searchPlaceholder = 'Search...',
         public string $searchNoResultsText = 'No results found',
+        public string|ComponentSlot $labelContent = '',
     ) {}
 }
