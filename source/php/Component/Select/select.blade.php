@@ -1,13 +1,21 @@
 <div class="c-field {{ $class }}" {!! $attribute !!}>
-    @if (!empty($label) && !empty($hideLabel))
+    @if ((!empty($label) || $labelContentSlotHasData) && !empty($hideLabel))
         <label class="u-sr__only" for="select_{{ $id }}">
-            {{ $label }}
+            @if ($labelContentSlotHasData)
+                {!! $labelContent !!}
+            @else
+                {{ $label }}
+            @endif
         </label>
     @endif
 
-    @if (!empty($label) && empty($hideLabel))
+    @if ((!empty($label) || $labelContentSlotHasData) && empty($hideLabel))
         <label class="c-field__label" for="select_{{ $id }}">
-            {{ $label }}
+            @if ($labelContentSlotHasData)
+                {!! $labelContent !!}
+            @else
+                {{ $label }}
+            @endif
             @if (!empty($required))
                 {{--
                     Field has aria attribute required, this will be read as required.
