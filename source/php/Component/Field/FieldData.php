@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace ComponentLibrary\Component\Field;
 
+use Illuminate\View\ComponentSlot;
+
 final class FieldData
 {
     public function __construct(
@@ -27,5 +29,6 @@ final class FieldData
         public array $fieldAttributeList = [],
         public bool $moveAttributesListToFieldAttributes = true,
         public string $description = '',
+        public string|ComponentSlot $labelContent = '',
     ) {}
 }
