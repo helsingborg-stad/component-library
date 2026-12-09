@@ -16,9 +16,9 @@
         label="{{$label}}"
         aria-labelledby="label_{{ $id }}"
     >
-    <label for="{{ $id }}" class="c-option__{{$type}}--label">
-        <span class="c-option__{{$type}}--label-box"></span>
-        <span id="label_{{ $id }}" class="c-option__{{$type}}--label-text">{!! $label !!}</span>
+    <label for="{{ $id }}" class="c-option__label">
+        <span class="c-option__label-box"></span>
+        <span id="label_{{ $id }}" class="c-option__label-text">{!! $label !!}</span>
     </label>
     <div id="error_input_{{ $id }}_message" class="c-option__input-invalid-message">
         @icon([
