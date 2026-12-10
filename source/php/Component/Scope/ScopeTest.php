@@ -5,6 +5,7 @@ namespace ComponentLibrary\Component\Scope;
 use ComponentLibrary\Cache\CacheInterface;
 use ComponentLibrary\Helper\TagSanitizerInterface;
 use Illuminate\Support\HtmlString;
+use Illuminate\View\ComponentSlot;
 use PHPUnit\Framework\TestCase;
 
 class ScopeTest extends TestCase
@@ -35,6 +36,29 @@ class ScopeTest extends TestCase
         $output = call_user_func($applyScope, $input);
 
         $this->assertEquals($input->toHtml(), $output->toHtml());
+    }
+
+    /**
+     * @testdox applyScope accepts the ComponentSlot that Blade passes as $slot
+     * @dataProvider componentSlotCases
+     */
+    public function testApplyScopeAcceptsComponentSlot(string $name, string $expected)
+    {
+        $scope = new Scope(['name' => $name], static::createCacheService(), static::createTagSanitizerService());
+        $scope->init();
+
+        $output = call_user_func($scope->getData()['applyScope'], new ComponentSlot('<div><p>Test</p></div>'));
+
+        static::assertInstanceOf(HtmlString::class, $output);
+        static::assertEquals($expected, $output->toHtml());
+    }
+
+    public static function componentSlotCases(): array
+    {
+        return [
+            'without scope' => ['', '<div><p>Test</p></div>'],
+            'with scope' => ['example', '<div data-scope="s-example;"><p>Test</p></div>'],
+        ];
     }
 
     /**

@@ -2,6 +2,7 @@
 
 namespace ComponentLibrary\Component\Scope;
 
+use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Support\HtmlString;
 
 class Scope extends \ComponentLibrary\Component\BaseController
@@ -19,7 +20,7 @@ class Scope extends \ComponentLibrary\Component\BaseController
         }
 
         if (empty($scopes)) {
-            $this->data['applyScope'] = fn(HtmlString $inner) => $inner;
+            $this->data['applyScope'] = fn(Htmlable $inner): HtmlString => new HtmlString($inner->toHtml());
         } else {
             $this->data['applyScope'] = $this->createApplyScopeCallable($scopes);
         }
@@ -27,7 +28,7 @@ class Scope extends \ComponentLibrary\Component\BaseController
 
     private function createApplyScopeCallable(string $scopes): callable
     {
-        return function (HtmlString $inner) use ($scopes): HtmlString {
+        return function (Htmlable $inner) use ($scopes): HtmlString {
             $html = $inner->toHtml();
             return new HtmlString($this->addScopeToTopLevel($html, $scopes));
         };
