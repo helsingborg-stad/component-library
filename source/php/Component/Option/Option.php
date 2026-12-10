@@ -26,6 +26,8 @@ class Option extends \ComponentLibrary\Component\BaseController
             $this->data['attributeList']['required'] = true;
         }
 
+        $this->data['classList'][] = $this->getBaseClass($type, true);
+
         if (empty($value) && !empty($this->data['attributeList']['value'])) {
             $this->data['value'] = $this->data['attributeList']['value'];
         }
