@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "633e0898075b3f4a72fd99aaeb75379e",
+    "content-hash": "09aa6499dab51c65e78dfc5f1204c295",
     "packages": [
         {
             "name": "carbonphp/carbon-doctrine-types",
