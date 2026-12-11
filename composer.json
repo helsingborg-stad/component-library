@@ -33,7 +33,7 @@
             "ComponentLibrary\\": "source/php/"
         }
     },
-    "version": "6.7.0",
+    "version": "6.8.0",
     "config": {
         "allow-plugins": {
             "carthage-software/mago": true
