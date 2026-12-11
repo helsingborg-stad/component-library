@@ -59,8 +59,8 @@ class Slider extends \ComponentLibrary\Component\BaseController
             $this->data['classList'][] = 'c-slider__navigation--hover';
         }
 
-        if ($mobileOnly) {
-            $this->data['classList'][] = 'c-slider--mobile-only';
+        if ($narrowOnly) {
+            $this->data['classList'][] = 'c-slider--narrow-only';
         }
 
         if ($compactNavigation) {

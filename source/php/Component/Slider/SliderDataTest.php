@@ -9,13 +9,13 @@ use PHPUnit\Framework\TestCase;
 
 class SliderDataTest extends TestCase
 {
-    public function testMobileOnlyIsAnOptInBoolean(): void
+    public function testNarrowOnlyIsAnOptInBoolean(): void
     {
         $reflector = new ComponentDataReflector();
         $defaults = $reflector->getDefaultArguments(SliderData::class);
         $types = $reflector->getArgumentTypes(SliderData::class);
 
-        static::assertFalse($defaults['mobileOnly']);
-        static::assertSame('boolean', $types['mobileOnly']);
+        static::assertFalse($defaults['narrowOnly']);
+        static::assertSame('boolean', $types['narrowOnly']);
     }
 }
