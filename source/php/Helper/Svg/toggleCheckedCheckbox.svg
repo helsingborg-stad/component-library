@@ -2,7 +2,7 @@
   <style>
     .toggle-checked-checkbox path {
       fill: var(--icon-color, currentColor);
-      transition: opacity 200ms ease;
+      transition: opacity 200ms ease, fill 200ms ease;
     }
 
     .toggle-checked-checkbox .icon-checkbox-checked,

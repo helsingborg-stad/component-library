@@ -2,7 +2,7 @@
   <style>
     .toggle-checked-radio path {
       fill: var(--icon-color, currentColor);
-      transition: opacity 200ms ease;
+      transition: opacity 200ms ease, fill 200ms ease;
     }
 
     .toggle-checked-radio .icon-radio-checked,
