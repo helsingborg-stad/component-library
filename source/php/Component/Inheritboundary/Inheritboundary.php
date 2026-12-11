@@ -2,13 +2,14 @@
 
 namespace ComponentLibrary\Component\Inheritboundary;
 
+use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Support\HtmlString;
 
 class Inheritboundary extends \ComponentLibrary\Component\BaseController
 {
     public function init()
     {
-        $this->data['applyInheritBoundary'] = function (HtmlString $inner): HtmlString {
+        $this->data['applyInheritBoundary'] = function (Htmlable $inner): HtmlString {
             $html = $inner->toHtml();
             $depth = 0;
             $offset = 0;
