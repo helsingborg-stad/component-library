@@ -59,6 +59,10 @@ class Slider extends \ComponentLibrary\Component\BaseController
             $this->data['classList'][] = 'c-slider__navigation--hover';
         }
 
+        if ($mobileOnly) {
+            $this->data['classList'][] = 'c-slider--mobile-only';
+        }
+
         if ($compactNavigation) {
             $this->data['classList'][] = 'c-slider--compact-navigation';
         }
@@ -85,8 +89,10 @@ class Slider extends \ComponentLibrary\Component\BaseController
             $this->data['classList'][] = $this->getBaseClass() . '--hero';
         }
 
-        $this->data['attributeList']['data-js-slider-buttons'] = !empty($customButtons)
-            ? $customButtons
-            : $this->data['id'];
+        if (!empty($customButtons)) {
+            $this->data['attributeList']['data-js-slider-buttons'] = $customButtons;
+        } elseif ($showNavigation) {
+            $this->data['attributeList']['data-js-slider-buttons'] = $this->data['id'];
+        }
     }
 }
