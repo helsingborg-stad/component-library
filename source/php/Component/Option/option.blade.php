@@ -18,13 +18,19 @@
         @if($type === 'checkbox')
             @icon([
                 'icon' => 'toggleCheckedCheckbox',
-                'size' => 'md'
+                'size' => $size,
+                'classList' => [
+                    $baseClass . '__icon'
+                ]
             ])
             @endicon
         @else
             @icon([
                 'icon' => 'toggleCheckedRadio',
-                'size' => 'md'
+                'size' => $size,
+                'classList' => [
+                    $baseClass . '__icon'
+                ]
             ])
             @endicon
         @endif
@@ -33,7 +39,10 @@
     <div id="error_input_{{ $id }}_message" class="{{$baseClass}}__input-invalid-message">
         @icon([
             'icon' => 'error',
-            'size' => 'sm'
+            'size' => 'sm',
+            'classList' => [
+                $baseClass . '__error-icon'
+            ]
         ])
         @endicon
         <span class="errorText"></span>
