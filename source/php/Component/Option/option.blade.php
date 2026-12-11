@@ -36,15 +36,4 @@
         @endif
         <span id="label_{{ $id }}" class="{{$baseClass}}__label-text">{!! $label !!}</span>
     </label>
-    <div id="error_input_{{ $id }}_message" class="{{$baseClass}}__input-invalid-message">
-        @icon([
-            'icon' => 'error',
-            'size' => 'sm',
-            'classList' => [
-                $baseClass . '__error-icon'
-            ]
-        ])
-        @endicon
-        <span class="errorText"></span>
-    </div>
 </div>
