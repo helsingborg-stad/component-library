@@ -26,8 +26,23 @@ class Option extends \ComponentLibrary\Component\BaseController
             $this->data['attributeList']['required'] = true;
         }
 
+        $this->data['classList'][] = $this->getBaseClass($type, true);
+
+        $this->data['size'] = $this->getNormalizedSize($size);
+
+        $this->data['classList'][] = $this->getBaseClass($size, true);
+
         if (empty($value) && !empty($this->data['attributeList']['value'])) {
             $this->data['value'] = $this->data['attributeList']['value'];
         }
+    }
+
+    private function getNormalizedSize(string $size)
+    {
+        if (!in_array($size, ['sm', 'md', 'lg'], true)) {
+            $size = 'md';
+        }
+
+        return $size;
     }
 }
