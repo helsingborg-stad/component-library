@@ -32,6 +32,14 @@ class Option extends \ComponentLibrary\Component\BaseController
 
         $this->data['classList'][] = $this->getBaseClass($size, true);
 
+        if ($bordered) {
+            $this->data['classList'][] = $this->getBaseClass('bordered', true);
+        }
+
+        if ($filled) {
+            $this->data['classList'][] = $this->getBaseClass('filled', true);
+        }
+
         if (empty($value) && !empty($this->data['attributeList']['value'])) {
             $this->data['value'] = $this->data['attributeList']['value'];
         }

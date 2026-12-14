@@ -14,5 +14,7 @@ final class OptionData
         public bool $checked = false,
         public ?string $name = null,
         public string $size = 'md',
+        public bool $bordered = false,
+        public bool $filled = false,
     ) {}
 }
