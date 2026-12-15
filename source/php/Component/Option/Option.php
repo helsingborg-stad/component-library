@@ -15,6 +15,9 @@ class Option extends \ComponentLibrary\Component\BaseController
 
         $id = $this->data['id'] = $this->sanitizeIdAttribute(!empty($this->data['id']) ? $this->data['id'] : uniqid());
 
+        $this->data['asideSlotHasData'] = $this->slotHasData('aside');
+        $this->data['descriptionSlotHasData'] = $this->slotHasData('description');
+
         if (!empty($name)) {
             $this->data['attributeList']['name'] = $name;
         } else if (!empty($this->data['attributeList']['name'])) {

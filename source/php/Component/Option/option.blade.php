@@ -15,25 +15,64 @@
         aria-labelledby="label_{{ $id }}"
     >
     <label for="{{ $id }}" class="{{$baseClass}}__label">
-        @if($type === 'checkbox')
-            @icon([
-                'icon' => 'toggleCheckedCheckbox',
-                'size' => $size,
+        @element([
+            'classList' => [
+                $baseClass . '__label-main'
+            ]
+        ])
+            @if($type === 'checkbox')
+                @icon([
+                    'icon' => 'toggleCheckedCheckbox',
+                    'size' => $size,
+                    'classList' => [
+                        $baseClass . '__icon'
+                    ]
+                ])
+                @endicon
+            @else
+                @icon([
+                    'icon' => 'toggleCheckedRadio',
+                    'size' => $size,
+                    'classList' => [
+                        $baseClass . '__icon'
+                    ]
+                ])
+                @endicon
+            @endif
+            @element([
                 'classList' => [
-                    $baseClass . '__icon'
+                    $baseClass . '__label-main-inner'
                 ]
             ])
-            @endicon
-        @else
-            @icon([
-                'icon' => 'toggleCheckedRadio',
-                'size' => $size,
+                @element([
+                    'componentElement' => 'span',
+                    'id' => 'label_' . $id,
+                    'classList' => [
+                        $baseClass . '__label-text'
+                    ]
+                ])
+                    {!! $label !!}
+                @endelement
+                @if(!empty($descriptionSlotHasData))
+                    @element([
+                        'componentElement' => 'span',
+                        'classList' => [
+                            $baseClass . '__description'
+                        ]
+                    ])
+                        {!! $description !!}
+                    @endelement
+                @endif
+            @endelement
+        @endelement
+        @if(!empty($asideSlotHasData))
+            @element([
                 'classList' => [
-                    $baseClass . '__icon'
+                    $baseClass . '__aside'
                 ]
             ])
-            @endicon
+                {!! $aside !!}
+            @endelement
         @endif
-        <span id="label_{{ $id }}" class="{{$baseClass}}__label-text">{!! $label !!}</span>
     </label>
 </div>

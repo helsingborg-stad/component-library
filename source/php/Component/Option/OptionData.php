@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace ComponentLibrary\Component\Option;
 
+use Illuminate\View\ComponentSlot;
+
 final class OptionData
 {
     public function __construct(
@@ -16,5 +18,7 @@ final class OptionData
         public string $size = 'md',
         public bool $bordered = false,
         public bool $filled = false,
+        public string|ComponentSlot $asideLabel = '',
+        public string|ComponentSlot $description = '',
     ) {}
 }
