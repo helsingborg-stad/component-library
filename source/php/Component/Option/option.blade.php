@@ -16,6 +16,7 @@
     >
     <label for="{{ $id }}" class="{{$baseClass}}__label">
         @element([
+            'componentElement' => 'span',
             'classList' => [
                 $baseClass . '__label-main'
             ]
@@ -40,6 +41,7 @@
                 @endicon
             @endif
             @element([
+                'componentElement' => 'span',
                 'classList' => [
                     $baseClass . '__label-main-inner'
                 ]
