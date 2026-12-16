@@ -3,7 +3,7 @@
     'attributeList' => $attributeList
 ])
     @element([
-        'id' => $id,
+        'id' => $mapId,
         'attributeList' => $mapAttributeList
     ])
     <!-- Map -->
