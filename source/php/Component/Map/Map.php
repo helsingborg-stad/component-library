@@ -8,9 +8,6 @@ namespace ComponentLibrary\Component\Map;
  */
 class Map extends \ComponentLibrary\Component\BaseController
 {
-    /**
-     * Configure the wrapper and its separate Leaflet target element.
-     */
     public function init()
     {
         //Extract array for eazy access (fetch only)
