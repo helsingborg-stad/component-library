@@ -63,6 +63,10 @@ class Slider extends \ComponentLibrary\Component\BaseController
             $this->data['classList'][] = 'c-slider--narrow-only';
         }
 
+        if ($hideNavigationOnTouch) {
+            $this->data['classList'][] = 'c-slider--hide-navigation-on-touch';
+        }
+
         if ($compactNavigation) {
             $this->data['classList'][] = 'c-slider--compact-navigation';
         }

@@ -18,4 +18,14 @@ class SliderDataTest extends TestCase
         static::assertFalse($defaults['narrowOnly']);
         static::assertSame('boolean', $types['narrowOnly']);
     }
+
+    public function testHideNavigationOnTouchIsAnOptInBoolean(): void
+    {
+        $reflector = new ComponentDataReflector();
+        $defaults = $reflector->getDefaultArguments(SliderData::class);
+        $types = $reflector->getArgumentTypes(SliderData::class);
+
+        static::assertFalse($defaults['hideNavigationOnTouch']);
+        static::assertSame('boolean', $types['hideNavigationOnTouch']);
+    }
 }
