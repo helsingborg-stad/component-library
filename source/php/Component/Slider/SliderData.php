@@ -25,5 +25,7 @@ final class SliderData
         public bool $slideByPage = false,
         public bool $compactNavigation = true,
         public bool $showNavigation = true,
+        public bool $narrowOnly = false,
+        public bool $hideNavigationOnTouch = false,
     ) {}
 }

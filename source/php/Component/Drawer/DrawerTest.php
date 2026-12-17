@@ -1,6 +1,7 @@
 <?php
 
 use ComponentLibrary\Component\Drawer\Drawer;
+use ComponentLibrary\Component\Drawer\DrawerData;
 
 class DrawerTest extends PHPUnit\Framework\TestCase
 {
@@ -11,118 +12,75 @@ class DrawerTest extends PHPUnit\Framework\TestCase
 
     public function testAcceptsToggleButtonArgs()
     {
-        // Arrange
         $label = 'Test label';
-        $data = ['toggleButtonData' => ['text' => $label]];
+        $component = $this->createDrawer(['toggleButtonData' => ['text' => $label]]);
 
-        // Act
-        $component = new Drawer(
-            $data,
-            new \ComponentLibrary\Cache\StaticCache(),
-            new \ComponentLibrary\Helper\TagSanitizer(),
-        );
-        $componentData = $component->getData();
-
-        // Assert
-        $this->assertEquals($label, $componentData['toggleButtonData']['text']);
+        $this->assertEquals($label, $component->getData()['toggleButtonData']['text']);
     }
 
-    public function testToggleButtonGetsJSToggleTriggerDataAttribute()
+    public function testToggleButtonDataIsNullWhenEmpty()
     {
-        // Arrange
-        $label = 'Test label';
-        $data = ['toggleButtonData' => ['text' => $label]];
+        $component = $this->createDrawer();
 
-        // Act
-        $component = new Drawer(
-            $data,
-            new \ComponentLibrary\Cache\StaticCache(),
-            new \ComponentLibrary\Helper\TagSanitizer(),
-        );
-        $componentData = $component->getData();
-
-        // Assert
-        $this->assertArrayHasKey('data-js-toggle-trigger', $componentData['toggleButtonData']['attributeList']);
+        $this->assertNull($component->getData()['toggleButtonData']);
     }
 
-    public function testSetsScreenSizesClass()
+    public function testIdIsPrefixedAndUsesSuppliedId()
     {
-        // Arrange
-        $screenSizes = ['md', 'lg'];
-        $expectedClassNames = 'u-display--none@xs u-display--none@sm u-display--none@xl';
+        $component = $this->createDrawer(['id' => 'foo']);
 
-        // Act
-        $component = new Drawer(
-            ['screenSizes' => $screenSizes],
-            new \ComponentLibrary\Cache\StaticCache(),
-            new \ComponentLibrary\Helper\TagSanitizer(),
-        );
-
-        // Assert
-        $this->assertEquals($expectedClassNames, $component->getData()['screenSizeClassNames']);
+        $this->assertEquals('drawer-foo', $component->getData()['id']);
     }
 
-    public function testDefaultScreenSizesShowsOnXsAndSmOnly()
+    public function testIdFallsBackToUid()
     {
-        // Arrange
-        $data = [];
-        $expectedClassNames = 'u-display--none@md u-display--none@lg u-display--none@xl';
+        $component = $this->createDrawer();
 
-        // Act
-        $component = new Drawer(
-            $data,
-            new \ComponentLibrary\Cache\StaticCache(),
-            new \ComponentLibrary\Helper\TagSanitizer(),
-        );
-
-        // Assert
-        $this->assertEquals($expectedClassNames, $component->getData()['screenSizeClassNames']);
+        $this->assertEquals('drawer-' . $component->getUid(), $component->getData()['id']);
     }
 
-    public function testAttributeContainsToggleItem()
+    public function testToggleButtonTargetsDrawerPopover()
     {
-        // Arrange
-        $data = [];
-        $component = new Drawer(
-            $data,
-            new \ComponentLibrary\Cache\StaticCache(),
-            new \ComponentLibrary\Helper\TagSanitizer(),
-        );
-        $uid = $component->getUid();
-        $expectedAttribute = "data-js-toggle-item=\"drawer-$uid\"";
+        $component = $this->createDrawer(['id' => 'foo', 'toggleButtonData' => ['text' => 'Menu']]);
+        $attributeList = $component->getData()['toggleButtonData']['attributeList'];
 
-        // Assert
-        $this->assertStringContainsString($expectedAttribute, $component->getData()['attribute']);
+        $this->assertEquals('drawer-foo', $attributeList['popovertarget']);
+        $this->assertEquals('drawer-foo', $attributeList['aria-controls']);
     }
 
-    public function testSimulateClickPointsToToggleButtonElement()
+    public function testToggleButtonGetsToggleClass()
     {
-        // Arrange
-        $data = [];
-        $component = new Drawer(
-            $data,
-            new \ComponentLibrary\Cache\StaticCache(),
-            new \ComponentLibrary\Helper\TagSanitizer(),
-        );
-        $uid = $component->getUid();
-        $simulateClickValue = "[data-js-toggle-trigger=drawer-$uid]";
+        $component = $this->createDrawer(['toggleButtonData' => ['text' => 'Menu']]);
 
-        // Assert
-        $this->assertStringContainsString($simulateClickValue, $component->getData()['simulateClickSelector']);
+        $this->assertContains('c-drawer__toggle', $component->getData()['toggleButtonData']['classList']);
     }
 
-    public function testMoveToAttributeIsMovedFromAttributesToVariableIfSupplied()
+    public function testAddsBaseClassToClassList()
     {
-        // Arrange
-        $data = ['attributeList' => ['data-move-to' => 'foo']];
-        $expectedMoveToAttribute = 'data-move-to="foo"';
-        $component = new Drawer(
-            $data,
+        $component = $this->createDrawer();
+
+        $this->assertContains('c-drawer', $component->getData()['classList']);
+    }
+
+    public function testSlotsWithoutDataAreFlaggedAsEmpty()
+    {
+        $data = $this->createDrawer()->getData();
+
+        $this->assertFalse($data['searchSlotHasData']);
+        $this->assertFalse($data['menuSlotHasData']);
+        $this->assertFalse($data['afterMenuSlotHasData']);
+    }
+
+    /**
+     * Creates a drawer with the component's default data merged with the supplied data,
+     * mirroring how the component is instantiated at runtime.
+     */
+    private function createDrawer(array $data = []): Drawer
+    {
+        return new Drawer(
+            array_merge(get_object_vars(new DrawerData()), $data),
             new \ComponentLibrary\Cache\StaticCache(),
             new \ComponentLibrary\Helper\TagSanitizer(),
         );
-
-        // Assert
-        $this->assertEquals($expectedMoveToAttribute, $component->getData()['moveTo']);
     }
 }
