@@ -1,10 +1,9 @@
 {{-- One selected value. Cloned by the select script, which fills in the label and the full aria-label. --}}
 <template data-js-select-value-template>
     @element([
-        'componentElement' => 'button',
         'classList' => [$baseClass . '__value'],
         'attributeList' => [
-            'type' => 'button',
+            'role' => 'button',
             'aria-label' => $buttonRemoveLabel,
             'data-js-select-value' => ''
         ]
@@ -17,7 +16,7 @@
         ])
         @endelement
         @icon([
-            'icon' => 'close',
+            'icon' => 'toggleHoverCloseMinus',
             'size' => 'sm',
             'decorative' => true,
             'classList' => [$baseClass . '__value-icon']
