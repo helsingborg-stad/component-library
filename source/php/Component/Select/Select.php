@@ -29,12 +29,12 @@ class Select extends \ComponentLibrary\Component\BaseController
 
         //Assign id
         $this->data['attributeList']['id'] = "{$id}";
-        $this->data['attributeList']['data-js-toggle-item'] = $id . '-open-dropdown';
-        $this->data['attributeList']['data-js-toggle-class'] = 'is-open';
         $this->data['attributeList']['data-js-select-component'] = 'true';
-        $this->data['attributeList']['data-js-click-away'] = 'is-open';
         $this->data['attributeList']['data-js-is-empty-select'] = 'true';
         $this->data['attributeList']['data-js-device-detect'] = 'true';
+
+        //Dropdown is rendered as a popover, toggled by the action overlay
+        $this->data['dropdownId'] = $this->sanitizeIdAttribute($id . '-dropdown');
 
         //Set general classes
         $this->data['classList'][] = $this->getBaseClass($size, true);
@@ -88,17 +88,9 @@ class Select extends \ComponentLibrary\Component\BaseController
 
         if (!empty($required)) {
             $this->data['selectAttributeList']['required'] = 'required';
-            $this->data['selectAttributeList']['aria-hidden'] = 'true';
             $this->data['selectAttributeList']['data-required'] = '1';
-            $this->data['selectAttributeList']['aria-required'] = '1';
             $this->data['selectAttributeList']['data-js-required'] = '';
-
-            $this->data['classList'][] = 'is-required';
         }
-
-        $this->data['selectAttributes'] = self::buildAttributes(
-            $this->data['selectAttributeList'],
-        );
 
         $this->data['clearButtonEnabled'] = empty($multiple) && empty($required);
 
