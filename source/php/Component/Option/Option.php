@@ -18,7 +18,9 @@ class Option extends \ComponentLibrary\Component\BaseController
         $this->data['asideSlotHasData'] = $this->slotHasData('aside');
         $this->data['descriptionSlotHasData'] = $this->slotHasData('description');
 
-        if (!empty($name)) {
+        if ($name === false) {
+            unset($this->data['attributeList']['name']);
+        } else if (!empty($name)) {
             $this->data['attributeList']['name'] = $name;
         } else if (!empty($this->data['attributeList']['name'])) {
         } else {

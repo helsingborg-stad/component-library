@@ -14,7 +14,7 @@ final class OptionData
         public bool $required = false,
         public string $value = '',
         public bool $checked = false,
-        public ?string $name = null,
+        public string|false|null $name = null, // false renders the input without a name, so it is not submitted
         public string $size = 'md',
         public bool $bordered = false,
         public bool $filled = false,

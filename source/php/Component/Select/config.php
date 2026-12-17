@@ -9,5 +9,5 @@ return new ComponentConfig(
     slug: 'select',
     view: 'select.blade.php',
     data: SelectData::class,
-    dependencies: ['sass' => ['components' => ['select', 'icon', 'filterSelect']]],
+    dependencies: ['sass' => ['components' => ['select', 'icon', 'filterSelect', 'option']]],
 );

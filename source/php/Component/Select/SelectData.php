@@ -27,5 +27,6 @@ final class SelectData
         public string $searchPlaceholder = 'Search...',
         public string $searchNoResultsText = 'No results found',
         public string|ComponentSlot $labelContent = '',
+        public string $buttonRemoveLabel = 'Remove',
     ) {}
 }

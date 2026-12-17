@@ -11,15 +11,18 @@
     }
 
     input[type="radio"]:not(:checked):hover + label .toggle-checked-radio .icon-radio-hover,
-    input[type="radio"]:not(:checked) + label:hover .toggle-checked-radio .icon-radio-hover {
+    input[type="radio"]:not(:checked) + label:hover .toggle-checked-radio .icon-radio-hover,
+    option:not(:checked):hover .toggle-checked-radio .icon-radio-hover {
       opacity: 1;
     }
 
-    input[type="radio"]:checked + label .toggle-checked-radio .icon-radio-unchecked {
+    input[type="radio"]:checked + label .toggle-checked-radio .icon-radio-unchecked,
+    option:checked .toggle-checked-radio .icon-radio-unchecked {
       opacity: 0;
     }
 
-    input[type="radio"]:checked + label .toggle-checked-radio .icon-radio-checked {
+    input[type="radio"]:checked + label .toggle-checked-radio .icon-radio-checked,
+    option:checked .toggle-checked-radio .icon-radio-checked {
       opacity: 1;
     }
   </style>

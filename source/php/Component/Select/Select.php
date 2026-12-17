@@ -20,9 +20,6 @@ class Select extends \ComponentLibrary\Component\BaseController
         //Label slot, replaces the label text when provided
         $this->data['labelContentSlotHasData'] = $this->slotHasData('labelContent');
 
-        //Set icon size
-        $this->data['iconSize'] = $this->getIconSize($size);
-
         //Declare select attribute list, use id predefined.
         $this->data['selectAttributeList']['id'] = 'select_' . $this->data['id'];
         $this->data['selectAttributeList']['data-js-select-element'] = true;

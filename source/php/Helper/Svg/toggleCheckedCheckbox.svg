@@ -11,15 +11,18 @@
     }
 
     input[type="checkbox"]:not(:checked):hover + label .toggle-checked-checkbox .icon-checkbox-hover,
-    input[type="checkbox"]:not(:checked) + label:hover .toggle-checked-checkbox .icon-checkbox-hover {
+    input[type="checkbox"]:not(:checked) + label:hover .toggle-checked-checkbox .icon-checkbox-hover,
+    option:not(:checked):hover .toggle-checked-checkbox .icon-checkbox-hover {
       opacity: 1;
     }
 
-    input[type="checkbox"]:checked + label .toggle-checked-checkbox .icon-checkbox-unchecked {
+    input[type="checkbox"]:checked + label .toggle-checked-checkbox .icon-checkbox-unchecked,
+    option:checked .toggle-checked-checkbox .icon-checkbox-unchecked {
       opacity: 0;
     }
 
-    input[type="checkbox"]:checked + label .toggle-checked-checkbox .icon-checkbox-checked {
+    input[type="checkbox"]:checked + label .toggle-checked-checkbox .icon-checkbox-checked,
+    option:checked .toggle-checked-checkbox .icon-checkbox-checked {
       opacity: 1;
     }
   </style>
