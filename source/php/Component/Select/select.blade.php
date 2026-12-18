@@ -51,6 +51,13 @@
                 {{ $placeholder }}
             @endelement
         @endelement
+        @icon([
+            'icon' => 'keyboard_arrow_down',
+            'size' => 'md',
+            'decorative' => true,
+            'classList' => [$baseClass . '__chevron']
+        ])
+        @endicon
     @endelement
 
     @include('Select.partials.value-template')
