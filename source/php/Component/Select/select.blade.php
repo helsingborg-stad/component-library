@@ -9,6 +9,7 @@
         @if(!$multiple)
             @element([
                 'componentElement' => 'option',
+                'hideIfNoContent' => false,
                 'attributeList' => ['value' => '']
             ])
             @endelement
@@ -33,6 +34,7 @@
             <!-- Selected values will be rendered here -->
         @endelement
         @element([
+            'hideIfNoContent' => false,
             'classList' => [$baseClass . '__toggle'],
             'attributeList' => [
                 'role' => 'combobox',
@@ -45,12 +47,14 @@
         ])
             @element([
                 'componentElement' => 'span',
+                'hideIfNoContent' => false,
                 'classList' => [$baseClass . '__placeholder'],
                 'attributeList' => ['data-js-select-placeholder' => '']
             ])
                 {{ $placeholder }}
             @endelement
         @endelement
+        @include('Select.partials.clear')
         @icon([
             'icon' => 'keyboard_arrow_down',
             'size' => 'md',

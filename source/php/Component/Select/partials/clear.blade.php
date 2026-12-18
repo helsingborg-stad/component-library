@@ -1,9 +1,13 @@
 @button([
     'style' => 'basic',
     'icon' => 'close',
-    'size' => 'md',
+    'size' => 'sm',
     'color' => 'default',
-    'classList' => [$baseClass . '__clear-button'],
-    'attributeList' => ['data-js-select-clear' => '1']
+    'ariaLabel' => $buttonClearLabel,
+    'classList' => [$baseClass . '__clear'],
+    'attributeList' => [
+        'hidden' => '',
+        'data-js-select-clear' => ''
+    ]
 ])
 @endbutton
