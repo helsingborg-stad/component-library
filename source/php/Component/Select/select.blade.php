@@ -71,6 +71,10 @@
         'attributeList' => ['data-js-select-popover' => ''],
         'type' => 'manual'
     ])
+        @if($search)
+            @include('Select.partials.search')
+            @include('Select.partials.searchNoResults')
+        @endif
         @foreach($options as $key => $label)
             @include('Select.partials.option')
         @endforeach
