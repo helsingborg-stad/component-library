@@ -2,28 +2,56 @@
     'classList' => $classList,
     'attributeList' => $attributeList
 ])
-    {{-- Native select: holds the form value, and is the UI on iOS/Android --}}
     @element([
         'componentElement' => 'select',
         'attributeList' => $selectAttributeList,
     ])
         @if(!$multiple)
-            {{-- Empty first option: shown when nothing is selected, and the value a removed selection falls back to --}}
-            <option value="">{{ $placeholder }}</option>
+            @element([
+                'componentElement' => 'option',
+                'attributeList' => ['value' => '']
+            ])
+            @endelement
         @endif
         @foreach($options as $key => $label)
-            <option value="{{ $key }}" @if($isSelected($key)) selected @endif>{{ $label }}</option>
+            @element([
+                'componentElement' => 'option',
+                'attributeList' => array_merge(['value' => $key], $isSelected($key) ? ['selected' => 'selected'] : [])
+            ])
+                {{ $label }}
+            @endelement
         @endforeach
     @endelement
 
-    <div class="{{ $baseClass }}__field">
-        {{-- Selected values, rendered from the value template --}}
-        <div class="{{ $baseClass }}__values" data-js-select-values></div>
-
-        <div class="{{ $baseClass }}__toggle" role="combobox" tabindex="0" aria-haspopup="listbox" aria-expanded="false" aria-controls="{{ $dropdownId }}" data-js-select-toggle>
-            <span class="{{ $baseClass }}__placeholder" data-js-select-placeholder>{{ $placeholder }}</span>
-        </div>
-    </div>
+    @element([
+        'classList' => [$baseClass . '__field'],
+    ])
+        @element([
+            'classList' => [$baseClass . '__values'],
+            'attributeList' => ['data-js-select-values' => '1']
+        ])
+            <!-- Selected values will be rendered here -->
+        @endelement
+        @element([
+            'classList' => [$baseClass . '__toggle'],
+            'attributeList' => [
+                'role' => 'combobox',
+                'tabindex' => '0',
+                'aria-haspopup' => 'listbox',
+                'aria-expanded' => 'false',
+                'aria-controls' => $dropdownId,
+                'data-js-select-toggle' => ''
+            ]
+        ])
+            @element([
+                'componentElement' => 'span',
+                'classList' => [$baseClass . '__placeholder'],
+                'attributeList' => ['data-js-select-placeholder' => '']
+            ])
+                {{ $placeholder }}
+            @endelement
+        @endelement
+    @endelement
 
     @include('Select.partials.value-template')
 
